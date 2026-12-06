@@ -1739,6 +1739,10 @@ func TestRunCloudProviderList(t *testing.T) {
 	})
 
 	t.Run("invalid two-arg forms are usage errors", func(t *testing.T) {
+		// Hermetic AWS sources: `aws gcp` is an unknown-profile switch (exit 2)
+		// only when profiles are readable; with no ~/.aws at all (e.g. CI) it
+		// is a broken source (exit 1).
+		awsListEnv(t)
 		for _, args := range [][]string{{"aws", "gcp"}, {"none", "list"}, {"banana", "list"}} {
 			var stdout, stderr strings.Builder
 			if code := runCloud(args, &stdout, &stderr); code != 2 {

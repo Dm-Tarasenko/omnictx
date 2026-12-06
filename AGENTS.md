@@ -225,10 +225,20 @@ strictly, warn on stderr, and fail loudly with non-zero exit codes.
   matching starship/zoxide/direnv conventions.
 
 ## CI
-GitHub Actions pinned to node24 majors (checkout@v6, setup-go@v6,
-golangci-lint-action@v9 with `version: v2.12`, upload-artifact@v7); no Node-20
-deprecation warnings. Job shape: go vet → golangci-lint → go test -race → build
-matrix linux/amd64,arm64.
+GitHub Actions, every `uses:` pinned to a full commit SHA with a `# vX.Y.Z`
+comment (never a mutable tag); all on node24. Tool versions inside steps are
+exact too (golangci-lint `v2.15.0`, govulncheck `@v1.10.0`, GoReleaser
+`v2.20.5`) — no `@latest`. Hardening: top-level `permissions: {}` with
+per-job least privilege (only the release job gets `contents: write`),
+`persist-credentials: false` on every checkout, no Go build cache in the
+release job, job timeouts. CI job shape: go vet → golangci-lint → go test
+-race → govulncheck → build matrix {linux,darwin}×{amd64,arm64}. Releases:
+pushing a `v*` tag runs GoReleaser (.goreleaser.yaml) — tests, then tar.gz
+archives + checksums + changelog on a GitHub Release; `main.Version` comes
+from the tag. Dependabot bumps gomod and github-actions monthly in ONE combined
+PR (multi-ecosystem group; rewrites the SHA + comment), with a 7-day cooldown. 
+No auto-merge: bumps are merged by hand. Security fixes bypass the
+schedule via Dependabot security updates (repo setting).
 
 ## Definition of Done
 Build, `go vet`, `go test ./... -race` and golangci-lint green; edge cases
