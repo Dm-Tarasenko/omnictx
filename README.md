@@ -24,11 +24,14 @@ lets you **switch** them without leaving it.
 
 ## Install
 
+Download a prebuilt binary for your OS/arch from
+[Releases](https://github.com/Dm-Tarasenko/omnictx/releases), or:
+
 ```bash
-make install      # builds and copies the binary to ~/.local/bin/omnictx
+make install      # from a clone: builds and copies the binary to ~/.local/bin/omnictx
 ```
 
-Make sure `~/.local/bin` is on your `PATH`, then add one line to your shell rc
+Make sure the binary is on your `PATH`, then add one line to your shell rc
 (idempotent — safe to `eval` more than once):
 
 ```bash
@@ -133,3 +136,7 @@ aliases:                             # short names for `omnictx cloud <p> <alias
   kube-contexts, and namespaces.
 
 For development conventions see [`AGENTS.md`](./AGENTS.md).
+
+## License
+
+[MIT](./LICENSE)

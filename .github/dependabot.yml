@@ -1,17 +1,20 @@
 version: 2
+
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: monthly
+
 updates:
   - package-ecosystem: gomod
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
     cooldown:
       default-days: 7
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
     cooldown:
       default-days: 7
-    groups:
-      actions:
-        patterns: ["*"]

@@ -1,23 +1,19 @@
+# OS / editors
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-*.log
 
+# Secrets
 .env
 .env.*
 !.env.example
 
-node_modules/
-dist/
-build/
-out/
-.next/
-__pycache__/
-*.pyc
-.venv/
-venv/
-target/
+# Build output: make build, goreleaser, go test -c / -coverprofile
 bin/
-obj/
+dist/
+*.test
+*.out
+
+*.log
 openspec/
